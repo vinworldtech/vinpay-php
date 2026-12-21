@@ -20,7 +20,7 @@ jobs:
           - php: '8.2'
             testbench: '^9.0' # Laravel 11
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php }}
@@ -28,6 +28,9 @@ jobs:
           coverage: none
       - run: composer validate --strict
       - run: composer require --dev "orchestra/testbench:${{ matrix.testbench }}" --no-update
+      # Laravel 11 has open security advisories, so Composer refuses it by default. This job only runs tests.
+      - if: matrix.testbench == '^9.0'
+        run: composer config policy.advisories.block false
       - run: composer update --no-interaction --no-progress
       - run: composer analyse
       - run: composer test
