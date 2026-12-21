@@ -1,0 +1,31 @@
+{
+  "status": "success",
+  "message": "Transaction fetched successfully",
+  "data": {
+    "id": 4975363,
+    "tx_ref": "ord_001",
+    "flw_ref": "0537565244201710840859363",
+    "device_fingerprint": "N/A",
+    "amount": 12500,
+    "currency": "NGN",
+    "charged_amount": 12500,
+    "app_fee": 175,
+    "merchant_fee": 0,
+    "processor_response": "success",
+    "auth_model": "AUTH",
+    "narration": "Order 001",
+    "status": "successful",
+    "payment_type": "bank_transfer",
+    "created_at": "2025-12-01T09:34:27.000Z",
+    "account_id": 118468,
+    "meta": { "orderId": "ord_001", "originatorname": "ADA OBI" },
+    "amount_settled": 12325,
+    "customer": {
+      "id": 2374551,
+      "name": "Ada Obi",
+      "phone_number": "08012345678",
+      "email": "buyer@example.com",
+      "created_at": "2025-12-01T09:34:18.000Z"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "event": "charge.success",
+  "data": {
+    "id": 4099260516,
+    "domain": "test",
+    "status": "success",
+    "reference": "ord_001",
+    "amount": 1250000,
+    "gateway_response": "Successful",
+    "paid_at": "2026-12-18T09:15:42.000Z",
+    "created_at": "2026-12-18T09:14:10.000Z",
+    "channel": "card",
+    "currency": "NGN",
+    "metadata": { "orderId": "ord_001" },
+    "authorization": { "authorization_code": "AUTH_secretreusablecode", "last4": "4081" },
+    "customer": { "email": "buyer@example.com" }
+  }
+}

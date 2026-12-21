@@ -1,0 +1,62 @@
+{
+    "name": "vinworld/vinpay",
+    "description": "One PHP API over Paystack, Flutterwave and Monnify, with optional Laravel support.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": [
+        "payments",
+        "nigeria",
+        "paystack",
+        "flutterwave",
+        "monnify",
+        "laravel"
+    ],
+    "homepage": "https://vintechworld.com",
+    "authors": [
+        {
+            "name": "VinTechWorld",
+            "homepage": "https://vintechworld.com"
+        }
+    ],
+    "require": {
+        "php": "^8.2",
+        "ext-curl": "*",
+        "ext-json": "*",
+        "ext-mbstring": "*",
+        "psr/simple-cache": "^1.0 || ^2.0 || ^3.0"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^9.0 || ^10.0",
+        "phpstan/phpstan": "^2.0",
+        "phpunit/phpunit": "^11.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "VinWorld\\VinPay\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "VinWorld\\VinPay\\Tests\\": "tests/",
+            "VinWorld\\VinPay\\Sandbox\\": "sandbox/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit --testsuite offline",
+        "analyse": "phpstan analyse --memory-limit=1G",
+        "sandbox": "phpunit --testsuite sandbox --display-skipped"
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "suggest": {
+        "illuminate/support": "Laravel 11 or 12: the service provider and config are registered automatically."
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "VinWorld\\VinPay\\Laravel\\VinPayServiceProvider"
+            ]
+        }
+    }
+}

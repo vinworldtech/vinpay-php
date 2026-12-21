@@ -1,0 +1,6 @@
+parameters:
+    level: max
+    paths:
+        - src
+    # PHPDoc types are promises from callers; the runtime checks behind them are deliberate.
+    treatPhpDocTypesAsCertain: false

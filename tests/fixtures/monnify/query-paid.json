@@ -1,0 +1,29 @@
+{
+  "requestSuccessful": true,
+  "responseMessage": "success",
+  "responseCode": "0",
+  "responseBody": {
+    "transactionReference": "MNFY|67|20251201111957|000283",
+    "paymentReference": "ord_001",
+    "amountPaid": "12500.00",
+    "totalPayable": "12500.00",
+    "settlementAmount": "12312.50",
+    "paidOn": "01/12/2025 2:20:20 PM",
+    "paymentStatus": "PAID",
+    "paymentDescription": "Order 001",
+    "currency": "NGN",
+    "paymentMethod": "CARD",
+    "product": { "type": "API_NOTIFICATION", "reference": "ord_001" },
+    "cardDetails": {
+      "cardType": "Sandbox Card Scheme",
+      "last4": "1111",
+      "maskedPan": "411111******1111",
+      "cardToken": "MNFY_CARD_TOKEN_MADE_UP",
+      "reusable": true
+    },
+    "accountDetails": null,
+    "accountPayments": [],
+    "customer": { "email": "buyer@example.com", "name": "Ada Obi" },
+    "metaData": { "orderId": "ord_001" }
+  }
+}
