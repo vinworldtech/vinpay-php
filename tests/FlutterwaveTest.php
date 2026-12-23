@@ -189,6 +189,21 @@ final class FlutterwaveTest extends TestCase
         self::fails(ErrorCode::ProviderError, static fn () => self::parse(['data' => []]));
     }
 
+    public function testRawNeverCarriesTheReusableCardToken(): void
+    {
+        $data = [
+            'id' => 1, 'tx_ref' => 'ord_001', 'amount' => 100, 'currency' => 'NGN', 'status' => 'successful',
+            'card' => ['last_4digits' => '1111', 'token' => 'flw-t1nf-made-up'],
+        ];
+        $expected = ['last_4digits' => '1111', 'token' => '[redacted]'];
+
+        $tx = self::pay([self::VERIFY => self::ok($data)])->transactions->verify('ord_001');
+        self::assertSame($expected, $tx->raw['data']['card']);
+
+        $event = self::parse(['event' => 'charge.completed', 'data' => $data]);
+        self::assertSame($expected, $event->raw['data']['card']);
+    }
+
     public function testBanksAndAccounts(): void
     {
         $pay = self::pay([

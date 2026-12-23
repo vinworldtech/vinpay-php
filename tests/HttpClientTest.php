@@ -121,6 +121,22 @@ final class HttpClientTest extends TestCase
         self::assertSame('https://a.test/q?ref=MNFY%7C1', HttpClient::buildUrl('https://a.test', 'q', ['ref' => 'MNFY|1']));
     }
 
+    public function testAKeyIsOnlySentOverHttpsOrToLocalhost(): void
+    {
+        $create = static fn (string $url): HttpClient => new HttpClient(
+            ProviderName::Paystack,
+            $url,
+            static fn (): array => [],
+            self::transport([]),
+        );
+        foreach (['http://proxy.example.com', 'http://localhost.evil.test', 'not a url'] as $url) {
+            self::fails(ErrorCode::InvalidInput, static fn () => $create($url));
+        }
+        foreach (['https://proxy.example.com', 'http://localhost:8080', 'http://127.0.0.1:1'] as $url) {
+            self::assertInstanceOf(HttpClient::class, $create($url));
+        }
+    }
+
     public function testTheTimeoutMustBePositive(): void
     {
         self::fails(ErrorCode::InvalidInput, static fn () => new HttpClient(

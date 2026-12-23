@@ -9,6 +9,7 @@ use JsonException;
 use VinWorld\VinPay\ErrorCode;
 use VinWorld\VinPay\Internal\Json;
 use VinWorld\VinPay\Internal\Payload;
+use VinWorld\VinPay\Internal\Validation;
 use VinWorld\VinPay\ProviderName;
 use VinWorld\VinPay\VinPayException;
 
@@ -37,6 +38,7 @@ final readonly class HttpClient
         if ($timeoutMs !== null && $timeoutMs <= 0) {
             throw VinPayException::invalidInput('The timeout must be a positive number of milliseconds');
         }
+        Validation::baseUrl($baseUrl);
         $this->transport = $transport ?? new CurlTransport();
         $this->timeoutMs = $timeoutMs ?? self::DEFAULT_TIMEOUT_MS;
     }

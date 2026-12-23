@@ -61,14 +61,25 @@ final class Validation
 
     private static function callbackUrl(string $value): void
     {
+        self::secureUrl($value, 'callbackUrl');
+    }
+
+    /** Your key travels on every request, so the API host must be encrypted too. */
+    public static function baseUrl(string $value): void
+    {
+        self::secureUrl($value, 'baseUrl');
+    }
+
+    private static function secureUrl(string $value, string $field): void
+    {
         $url = preg_match('/[\s\\\\[:cntrl:]]/', $value) === 1 ? false : parse_url($value);
         if ($url === false || !isset($url['scheme'], $url['host'])) {
-            throw VinPayException::invalidInput('callbackUrl must be an absolute URL');
+            throw VinPayException::invalidInput("{$field} must be an absolute URL");
         }
         $scheme = strtolower($url['scheme']);
         $local = in_array(strtolower($url['host']), self::LOCAL_HOSTS, true);
         if ($scheme !== 'https' && !($scheme === 'http' && $local)) {
-            throw VinPayException::invalidInput('callbackUrl must use https (http is allowed only for localhost)');
+            throw VinPayException::invalidInput("{$field} must use https (http is allowed only for localhost)");
         }
     }
 

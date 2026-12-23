@@ -157,7 +157,7 @@ API configuration > webhook signing secret).
 `allow_unsigned_test_webhooks` to accept them. It is refused with a live key, and a signature that
 is present is always checked.
 
-Reusable card tokens (Paystack's `authorization_code`, Monnify's `cardToken`) are replaced by
+Reusable card tokens (Paystack's `authorization_code`, Monnify's `cardToken`, Flutterwave's card `token`) are replaced by
 `[redacted]` in `raw`, because with your keys they can charge the card again.
 
 ## Test or live is decided by your key

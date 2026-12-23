@@ -21,6 +21,9 @@ use VinWorld\VinPay\VinPayException;
 /** @internal */
 final class Mapping
 {
+    /** `data.card.token`, which Flutterwave's tokenized charges accept. */
+    private const CARD_TOKEN = 'token';
+
     public static function transaction(Payload $data, Payload $response): Transaction
     {
         $currency = Currency::tryFrom($data->text('currency') ?? '') ?? throw new VinPayException(
@@ -44,7 +47,7 @@ final class Mapping
             customer: new Payer($customer->text('email'), $customer->text('name')),
             metadata: $data->metadata('meta'),
             failureReason: $status === TransactionStatus::Failed ? ($data->text('processor_response') ?? 'failed') : null,
-            raw: $response->data,
+            raw: Payload::redact($response->data, self::CARD_TOKEN),
         );
     }
 
@@ -70,7 +73,7 @@ final class Mapping
             reference: $reference === '' ? null : $reference,
             provider: ProviderName::Flutterwave,
             occurredAt: Dates::iso($data->text('created_at')),
-            raw: $body->data,
+            raw: Payload::redact($body->data, self::CARD_TOKEN),
         );
     }
 

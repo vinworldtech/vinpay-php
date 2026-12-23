@@ -19,7 +19,8 @@ First PHP release, with the behaviour of `@vinworld/vinpay` 0.3.0 for Node.js.
 - Laravel 11 and 12: auto-discovered service provider, publishable config, `VinPay` in the
   container and `VinPayManager` for apps with several providers.
 - `FakeProvider` for tests.
-- Keys and card tokens stay out of dumps, stack traces and `raw`.
+- Keys and card tokens stay out of dumps, stack traces and `raw`, Flutterwave's card `token` included.
+- `base_url` must use https, except for localhost, so a key is never sent unencrypted.
 - Checked against all three sandboxes: checkout of NGN 100.50, verify before payment, unknown and
   reused references, and the bank list. Paystack was checked with a restricted key, and
   Flutterwave's account resolve with its documented test account.
